@@ -279,8 +279,9 @@ def build_solar_and_lunar(normalized: NormalizedInput) -> tuple[Solar, Any]:
 
 
 def active_jie(lunar: Any) -> tuple[str, Any, Any]:
-    prev_jie = lunar.getPrevJie(False)
-    next_jie = lunar.getNextJie(False)
+    # 定局按节气（节+气），不能只用“节”。冬至/夏至是气，若跳过会在二至后错判阴阳遁。
+    prev_jie = lunar.getPrevJieQi(False)
+    next_jie = lunar.getNextJieQi(False)
     if prev_jie is None:
         raise ValueError("无法确定当前节令")
     return prev_jie.getName(), prev_jie, next_jie
